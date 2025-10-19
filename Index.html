@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website Banding Pemulihan WhatsApp Developer Ditverse</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom, #e3f3ff, #ffffff);
+      color: #003366;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background-color: #007BFF;
+      color: white;
+      text-align: center;
+      padding: 18px;
+      font-size: 20px;
+      font-weight: 600;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    }
+
+    marquee {
+      background-color: #005fcc;
+      color: white;
+      font-size: 16px;
+      padding: 8px;
+      font-weight: 500;
+    }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1200px;
+      margin: 30px auto;
+      padding: 30px;
+      background: #f0faff;
+      border-radius: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    }
+
+    h2 {
+      text-align: center;
+      color: #005fcc;
+      margin-bottom: 25px;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 14px;
+      margin: 10px 0 20px 0;
+      border-radius: 10px;
+      border: 1.5px solid #007BFF;
+      font-size: 16px;
+      outline: none;
+    }
+
+    button {
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #005fcc;
+      transform: scale(1.02);
+    }
+
+    #result {
+      display: none;
+      background-color: #e6f5ff;
+      border-left: 5px solid #007BFF;
+      border-radius: 10px;
+      padding: 20px;
+      font-size: 16px;
+      white-space: pre-wrap;
+      margin-top: 10px;
+      line-height: 1.6;
+    }
+
+    #copyBtn {
+      display: none;
+      background-color: #007BFF;
+      margin-top: 15px;
+      font-size: 17px;
+    }
+
+    /* Popup Selamat Datang */
+    .popup {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 51, 102, 0.65);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+
+    .popup-content {
+      background: #f0faff;
+      border: 2px solid #007BFF;
+      border-radius: 20px;
+      padding: 30px;
+      width: 90%;
+      max-width: 450px;
+      text-align: center;
+      color: #004080;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .popup-content h2 {
+      color: #007BFF;
+      font-size: 22px;
+      margin-bottom: 15px;
+    }
+
+    .popup-content p {
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .popup-content button {
+      width: 100%;
+      margin-top: 15px;
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .popup-content button:hover {
+      background-color: #005fcc;
+    }
+
+    footer {
+      background-color: #007BFF;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: 0 -3px 8px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+
+<header>Website Banding Pemulihan WhatsApp Developer Ditverse</header>
+<marquee>Join Murunban Private Pv @CityXlay | Buy Website 100% Work Pv @CityXlay | Paid Unban WhatsApp Pv @CityXlay | Jasa Buat Website Pv @CityXlay</marquee>
+
+<!-- Popup Selamat Datang -->
+<div class="popup" id="welcomePopup">
+  <div class="popup-content">
+    <h2>SELAMAT DATANG!!</h2>
+    <p>Website ini dirancang oleh <strong>Ditverse</strong>, dan digunakan untuk mempermudah membuat teks untuk memulihkan nomor WhatsApp Anda yang terblokir.</p>
+    <p>Jika terjadi masalah, silakan tekan tombol di bawah ini.</p>
+    <button onclick="window.open('https://t.me/CityXlay', '_blank')">Hubungi Admin</button>
+    <button onclick="closePopup()">Lanjutkan ke Website</button>
+  </div>
+</div>
+
+<main>
+  <h2>Formulir Pengajuan Banding Pemulihan Akun</h2>
+
+  <input type="text" id="nomor" placeholder="Masukkan Nomor WhatsApp Anda (contoh: 628xxxxxx)">
+  
+  <select id="jenis">
+    <option value="">-- Pilih Jenis Pemblokiran --</option>
+    <option value="sementara">Pemblokiran Sementara</option>
+    <option value="permanen">Pemblokiran Permanen</option>
+    <option value="spam">Pemblokiran Spam</option>
+  </select>
+
+  <button onclick="generateTeks()">Buat Teks Banding</button>
+
+  <div id="result"></div>
+  <button id="copyBtn" onclick="copyText()">Salin Teks Banding</button>
+</main>
+
+<footer>© 2025 - 2026 Ditverse - Website Banding Pemulihan WhatsApp</footer>
+
+<script>
+  function closePopup() {
+    document.getElementById('welcomePopup').style.display = 'none';
+  }
+
+  function generateTeks() {
+    const nomor = document.getElementById("nomor").value.trim();
+    const jenis = document.getElementById("jenis").value;
+    const result = document.getElementById("result");
+    const copyBtn = document.getElementById("copyBtn");
+
+    if (!nomor || !jenis) {
+      alert("Silakan isi nomor WhatsApp dan pilih jenis pemblokiran terlebih dahulu.");
+      return;
+    }
+
+    let teks = "";
+
+    if (jenis === "sementara") {
+      teks = 
+`Kepada Yth. Tim Dukungan WhatsApp
+Meta Platforms Inc.
+
+Dengan hormat,
+
+Saya pemilik nomor WhatsApp ${nomor}. Saya ingin mengajukan permohonan tinjauan ulang atas pemblokiran sementara yang terjadi pada akun saya.
+
+Kemungkinan pemblokiran ini disebabkan oleh kesalahan sistem atau aktivitas yang terdeteksi otomatis. Saya sangat berharap agar akun saya dapat segera dipulihkan karena digunakan untuk komunikasi pribadi dan pekerjaan.
+
+Saya bersedia menunggu hasil peninjauan dari Tim Dukungan WhatsApp dengan sabar. Terima kasih atas perhatian dan bantuan yang diberikan.
+
+Hormat saya,
+${nomor}`;
+    }
+
+    else if (jenis === "permanen") {
+      teks = 
+`Kepada Yth. Tim Dukungan WhatsApp
+Meta Platforms Inc.
+
+Dengan hormat,
+
+Saya pemilik nomor WhatsApp ${nomor}. Saya ingin mengajukan permohonan pemulihan atas akun saya yang terkena pemblokiran permanen.
+
+Saya memahami pentingnya menjaga kebijakan penggunaan WhatsApp, dan saya pastikan tidak melakukan pelanggaran disengaja. Saya yakin pemblokiran ini terjadi karena kesalahan sistem atau laporan yang keliru.
+
+Mohon kiranya pihak WhatsApp dapat meninjau kembali akun saya agar dapat digunakan kembali sebagaimana mestinya.
+
+Terima kasih atas waktu dan bantuan dari Tim Dukungan WhatsApp.
+
+Hormat saya,
+${nomor}`;
+    }
+
+    else if (jenis === "spam") {
+      teks = 
+`Kepada Yth. Tim Dukungan WhatsApp
+Meta Platforms Inc.
+
+Dengan hormat,
+
+Saya pemilik nomor WhatsApp ${nomor}. Saya ingin mengajukan banding terkait pemblokiran akun saya yang terdeteksi sebagai spam.
+
+Saya meyakini bahwa hal ini terjadi karena kesalahan sistem atau aktivitas yang salah teridentifikasi. Saya tidak pernah melakukan pengiriman pesan massal, promosi, atau tindakan yang mengganggu pengguna lain.
+
+Akun ini sangat penting untuk komunikasi keluarga dan urusan pekerjaan saya, sehingga saya mohon agar pihak WhatsApp dapat meninjau ulang dan memulihkan kembali akses akun saya.
+
+Saya menghargai kerja keras tim dukungan dan siap menunggu hasil peninjauan dengan sabar.
+
+Hormat saya,
+${nomor}`;
+    }
+
+    result.textContent = teks;
+    result.style.display = "block";
+    copyBtn.style.display = "block";
+  }
+
+  function copyText() {
+    const text = document.getElementById("result").textContent;
+    navigator.clipboard.writeText(text);
+    alert("Teks banding berhasil disalin!");
+  }
+</script>
+</body>
+  </html>
